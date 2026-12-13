@@ -24,7 +24,13 @@ const spawnPositions = [
 const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502'];
 
 class Game {
-  constructor(io, saveRound) {
+  constructor(io, roomCode = null, saveRound = null) {
+    // Compatibilité avec les appels Game(io, saveRound) sans salon.
+    if (typeof roomCode === "function") {
+      saveRound = roomCode;
+      roomCode = null;
+    }
+    this.roomCode = roomCode;
     this.saveRound = saveRound;
     this.io = io;
     this.mode = null;
@@ -169,7 +175,7 @@ class Game {
       const human = Object.values(this.players).find(p => !p.isBot);
       if (human) this.io.to(human.id).emit(event, data);
     } else {
-      this.io.to('multiRoom').emit(event, data);
+      this.io.to(this.roomCode).emit(event, data);
     }
   }
 
