@@ -630,3 +630,27 @@ canvas {
   width: 100%;
   box-sizing: border-box;
 }
+/* Titres en lettres pixel bicolores, comme le logo :
+   reflet clair, moitié jaune, moitié orange, contour noir et ombre décalée */
+.menu-box h1,
+#sidebar h2 {
+  font-size: 1.7rem;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg, #fef3c7 0 12%, #fbbf24 12% 52%, #ea580c 52% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(2px 0 0 #10141c)
+    drop-shadow(-2px 0 0 #10141c)
+    drop-shadow(0 2px 0 #10141c)
+    drop-shadow(0 -2px 0 #10141c)
+    drop-shadow(3px 3px 0 #9a3a08);
+}
+
+/* Boutons : police pixel plus petite pour tenir sur une ligne */
+.btn.btn-menu {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
