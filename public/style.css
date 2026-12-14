@@ -672,3 +672,9 @@ canvas {
 .menu-box h1 {
   margin-bottom: 8px;
 }
+
+#sidebar .logo-sidebar {
+  width: 180px;
+  max-width: 100%;
+  margin: 0 auto;
+}
