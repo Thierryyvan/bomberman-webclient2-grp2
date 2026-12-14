@@ -15,6 +15,10 @@
   --text: #fef9f2;
   --text-muted: #a8b3cf;
   --text-on-primary: #1b1202;
+    /* Police des titres et boutons (pixel, comme le logo) */
+  --font-titre: 'Silkscreen', monospace;
+
+
 
   /* États */
   --success: #22c55e;
@@ -211,7 +215,7 @@ input[type="range"] {
 
 .menu-box h1 {
   color: var(--primary);
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-size: 2.6rem;
   font-weight: normal;
   letter-spacing: 3px;
@@ -247,7 +251,7 @@ input[type="range"] {
 
 .logo-tampon text {
   fill: var(--primary);
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
 }
 
 
@@ -370,7 +374,7 @@ input[type="text"]:focus {
 }
 
 #sidebar h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-size: 1.8rem;
   font-weight: normal;
   letter-spacing: 3px;
@@ -394,14 +398,14 @@ input[type="text"]:focus {
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
   padding-bottom: 4px;
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-weight: normal;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 #timer-display {
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-size: 2rem;
   font-weight: normal;
   letter-spacing: 2px;
@@ -481,7 +485,7 @@ canvas {
 
 /* Boutons du menu : style pixel 3D (coins en escalier) */
 .btn.btn-menu {
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-size: 20px;
   font-weight: normal;
   letter-spacing: 1.5px;
