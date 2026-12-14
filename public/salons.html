@@ -5,13 +5,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Bomberman — Salons multijoueurs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="salons.css">
 </head>
 
 <body>
     <main class="panel">
         <section id="menu">
-            <h1>💣 Bomberman SNES</h1>
+            <img src="assets/prison_bomb_logo.png" alt="Prison Bomb" class="logo-pixel">
             <p>Salon multijoueur</p>
             <button id="btnCreateRoom" class="button primary">
                 Créer un salon
@@ -20,7 +23,7 @@
             <a class="button" href="index.html">Retour au menu principal</a>
         </section>
         <section id="create">
-            <h1>👥 Salon d'attente</h1>
+            <h1>Salon d'attente</h1>
             <p>Partagez le code avec vos amis</p>
             <div class="room-code">AB12CD</div>
             <small>Code fictif — aperçu de l'interface</small>
@@ -44,5 +47,5 @@
     </main>
     <script src="salons.js"></script>
 </body>
-
+<div class="barbeles" aria-hidden="true"></div>
 </html>
