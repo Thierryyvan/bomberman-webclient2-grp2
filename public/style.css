@@ -620,3 +620,9 @@ canvas {
   margin: 0 auto 10px;
   image-rendering: pixelated;
 }
+
+/* Champ pseudo aussi large que les boutons */
+.menu-box input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+}
