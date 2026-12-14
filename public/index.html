@@ -3,7 +3,7 @@
 
 <head>
   <meta charset="UTF-8">
-   <title>Bomberman</title>
+<title>Prison Bomb</title>
   <link rel="stylesheet" href="style.css">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -82,12 +82,11 @@
         <!-- Rouleau de barbelés en haut de l'écran (décoratif) -->
     <div class="barbeles" aria-hidden="true"></div>
         <!-- Rouleau de barbelés en haut de l'écran (décoratif) -->
-    <div class="barbeles" aria-hidden="true"></div>
     <div class="menu-box lobby-box">
       <h1>Salon d'attente</h1>
       <p>Partagez ce code avec vos amis :</p>
 
-      <div id="room-code-display" style="font-size: 32px; font-weight: bold; color: #FFD700; letter-spacing: 5px;">
+      <div id="room-code-display" class="room-code">
         ------
       </div>
       <p id="lobby-status">En attente de joueurs (2 à 4 joueurs)...</p>
@@ -111,7 +110,7 @@
   <!-- 3. ÉCRAN DE JEU -->
   <div id="game-screen" class="screen hidden">
     <aside id="sidebar" style="padding-top: 60px;">
-      <h2>Bomberman</h2>
+      <h2>Prison Bomb</h2>
       <div class="card timer-card">
         <h3>Temps Restant</h3>
         <p id="timer-display">03:00</p>
