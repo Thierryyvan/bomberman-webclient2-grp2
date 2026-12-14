@@ -1,145 +1,211 @@
+/* Page des salons : même style prison que le jeu (palette de style.css) */
+:root {
+  --bg-page: #0b1226;
+  --bg-box: #131d38;
+  --bg-card: #1c2849;
+  --border: #26355c;
+  --primary: #ea580c;
+  --text: #fef9f2;
+  --text-muted: #a8b3cf;
+  --text-on-primary: #1b1202;
+  /* Acier : couleur des barreaux du logo */
+  --acier: #3b4660;
+  --acier-clair: #566382;
+  --acier-fonce: #232b40;
+}
+
 * {
-    box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 body {
-    margin: 0;
-    min-height: 100vh;
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    color: #eef0f6;
-    background: radial-gradient(ellipse at center, #202230, #14151e 75%);
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px 20px;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  background-color: var(--bg-page);
+  /* Grillage en diagonale + halo, comme les écrans du jeu */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(156, 163, 175, 0.05) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(-45deg, rgba(156, 163, 175, 0.05) 0 1px, transparent 1px 18px),
+    radial-gradient(circle, var(--bg-box) 0%, var(--bg-page) 100%);
 }
 
+/* Rouleau de barbelés en haut de la page */
+.barbeles {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  right: 0;
+  height: 26px;
+  opacity: 0.85;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26'%3E%3Cline x1='0' y1='13' x2='14' y2='13' stroke='%23566382' stroke-width='1.5'/%3E%3Cellipse cx='7' cy='13' rx='5' ry='9' fill='none' stroke='%23a8b3cf' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x;
+}
+
+/* Panneau central : plaque d'acier aux coins pixel */
 .panel {
-    width: min(100%, 430px);
-    padding: 32px;
-    border: 1px solid #343743;
-    border-radius: 16px;
-    background: #171923;
-    box-shadow: 0 16px 40px #0004;
-    text-align: center;
+  width: min(100%, 430px);
+  padding: 32px;
+  background: var(--bg-box);
+  text-align: center;
+  clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
+  box-shadow:
+    inset 0 0 0 4px var(--acier),
+    inset 0 0 0 5px var(--acier-clair),
+    inset 0 -8px 0 4px #0f1730;
 }
 
 h1 {
-    color: #ff4058;
-    font-size: 28px;
-    margin: 0 0 20px;
+  font-family: 'Anton', sans-serif;
+  font-weight: normal;
+  font-size: 2.2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 16px;
 }
 
 h2 {
-    font-size: 16px;
-    margin-top: 24px;
+  font-family: 'Anton', sans-serif;
+  font-weight: normal;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 24px;
 }
 
 p,
-small {
-    color: #aeb8cb;
-    font-size: 14px;
-    line-height: 1.5;
+small,
+label {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
 small {
-    display: block;
-    margin: 10px 0;
+  display: block;
+  margin: 10px 0;
 }
 
+/* Boutons pixel 3D : acier par défaut, orange pour le principal */
 .button,
 button {
-    display: block;
-    width: 100%;
-    padding: 13px;
-    margin-top: 10px;
-    border: 0;
-    border-radius: 7px;
-    background: #343b45;
-    color: white;
-    text-decoration: none;
-    font: bold 14px Arial, sans-serif;
-    cursor: pointer;
+  display: block;
+  width: 100%;
+  padding: 12px 10px 15px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 0;
+  font-family: 'Anton', sans-serif;
+  font-size: 20px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--acier);
+  color: var(--text);
+  box-shadow: inset 0 3px 0 var(--acier-clair), inset 0 -6px 0 var(--acier-fonce);
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  transition: transform 0.08s, filter 0.1s;
 }
 
 .primary {
-    background: #ff4058;
+  background: var(--primary);
+  color: var(--text-on-primary);
+  box-shadow: inset 0 3px 0 #fbbf24, inset 0 -6px 0 #9a3a08;
 }
 
 .button:hover,
 button:not(:disabled):hover {
-    filter: brightness(1.15);
+  filter: brightness(1.1);
+}
+
+.button:active,
+button:not(:disabled):active {
+  transform: translateY(3px);
 }
 
 button:disabled {
-    opacity: .5;
-    cursor: not-allowed;
+  opacity: 0.6;
+  filter: grayscale(0.6);
+  cursor: not-allowed;
 }
 
+/* Champ du code : grandes lettres espacées */
 input[type=text] {
-    display: block;
-    width: 100%;
-    margin: 12px 0;
-    padding: 14px;
-    border: 1px solid #343743;
-    border-radius: 8px;
-    background: #101117;
-    color: white;
-    text-align: center;
-    text-transform: uppercase;
-    font-size: 22px;
-    letter-spacing: 5px;
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg-page);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--border);
+  text-align: center;
+  text-transform: uppercase;
+  font-family: 'Anton', sans-serif;
+  font-size: 26px;
+  letter-spacing: 6px;
 }
 
+/* Code du salon affiché à l'hôte */
 .room-code {
-    padding: 18px;
-    border: 1px dashed #ff4058;
-    border-radius: 8px;
-    font-size: 30px;
-    letter-spacing: 6px;
-    font-weight: bold;
-    color: #ff4058;
+  padding: 16px;
+  background: var(--bg-page);
+  box-shadow: inset 0 0 0 3px var(--primary);
+  font-family: 'Anton', sans-serif;
+  font-size: 36px;
+  letter-spacing: 8px;
+  color: var(--primary);
 }
 
 .player,
 .bots {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 8px;
-    background: #222432;
-    border: 1px solid #343743;
-    border-radius: 7px;
-    padding: 12px;
-    font-size: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  padding: 12px;
+  font-size: 14px;
+  clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
+  box-shadow: inset 0 0 0 1px var(--border), inset 0 -3px 0 #0f1730;
 }
 
 .bots {
-    justify-content: flex-start;
-    margin: 15px 0;
-    text-align: left;
+  justify-content: flex-start;
+  margin: 15px 0;
+  text-align: left;
+  color: var(--text);
 }
 
 input[type=checkbox] {
-    accent-color: #ff4058;
+  accent-color: var(--primary);
 }
 
+/* Affichage des sections (ne pas modifier : utilisé par la navigation #menu / #join / #create) */
 section {
-    display: none;
+  display: none;
 }
 
 #menu {
-    display: block;
+  display: block;
 }
 
 section:target {
-    display: block;
+  display: block;
 }
 
 body:has(#create:target, #join:target) #menu {
-    display: none;
+  display: none;
 }
 
 :focus-visible {
-    outline: 2px solid #ff8797;
-    outline-offset: 3px;
+  outline: 2px solid #fbbf24;
+  outline-offset: 3px;
 }
