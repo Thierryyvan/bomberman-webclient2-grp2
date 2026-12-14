@@ -209,3 +209,55 @@ body:has(#create:target, #join:target) #menu {
   outline: 2px solid #fbbf24;
   outline-offset: 3px;
 }
+
+/* Projecteurs du mirador qui balaient la page (comme le menu) */
+body {
+  overflow: hidden;
+}
+
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(254, 243, 199, 0.14) 0%, transparent 70%);
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body::before {
+  top: 10%;
+  left: 5%;
+  animation: projecteur1 9s ease-in-out infinite alternate;
+}
+
+body::after {
+  bottom: 10%;
+  right: 5%;
+  animation: projecteur2 11s ease-in-out infinite alternate;
+}
+
+@keyframes projecteur1 {
+  to { transform: translate(55vw, 35vh); }
+}
+
+@keyframes projecteur2 {
+  to { transform: translate(-50vw, -40vh); }
+}
+
+/* Le panneau reste au-dessus de la lumière */
+.panel {
+  position: relative;
+  z-index: 1;
+}
+
+/* Pas d'animation si l'utilisateur préfère moins de mouvement */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
