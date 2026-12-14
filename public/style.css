@@ -195,8 +195,11 @@ input[type="range"] {
                      100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
                      calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
   text-align: center;
-  box-shadow: inset 0 4px 0 #2e3d66, inset 4px 0 0 #2a3860,
-              inset 0 -6px 0 #0f1730, inset -4px 0 0 #111a33;  display: flex;
+    /* Cadre acier tout autour + relief intérieur */
+  box-shadow:
+    inset 0 0 0 4px #3b4660,
+    inset 0 0 0 5px #566382,
+    inset 0 -8px 0 4px #0f1730;
   flex-direction: column;
   gap: 16px;
   width: 400px;
@@ -497,15 +500,16 @@ canvas {
 .btn.btn-menu.primary:hover {
   background-color: var(--primary);
   color: var(--text-on-primary);
-  box-shadow: inset 0 3px 0 #fb8a45, inset 0 -6px 0 #9a3a08;
+  box-shadow: inset 0 3px 0 #fbbf24, inset 0 -6px 0 #9a3a08;;
 }
 
 /* Bouton secondaire : gris béton */
 .btn.btn-menu.secondary,
 .btn.btn-menu.secondary:hover {
-  background-color: #6c7587;
-  color: var(--bg-page);
-  box-shadow: inset 0 3px 0 #8f98aa, inset 0 -6px 0 #444c5c;
+    /* Acier : même couleur que les barreaux du logo */
+  background-color: #3b4660;
+  color: #fef9f2;
+  box-shadow: inset 0 3px 0 #566382, inset 0 -6px 0 #232b40;
 }
 
 /* Au survol, le bouton s'éclaircit */
