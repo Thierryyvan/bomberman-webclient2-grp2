@@ -66,19 +66,7 @@
     <div class="menu-box">
 <!-- Logo tampon (nom provisoire) -->
       <div class="logo">
-        <svg class="logo-tampon" viewBox="0 0 250 100" role="img" aria-label="Cavale">
-          <defs>
-            <!-- Effet d'encre usée du tampon -->
-            <filter id="usure" x="-5%" y="-5%" width="110%" height="110%">              <feTurbulence type="fractalNoise" baseFrequency="0.14" numOctaves="2" seed="7" result="bruit"/>
-              <feColorMatrix in="bruit" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -12 9.2" result="trous"/>
-              <feComposite in="SourceGraphic" in2="trous" operator="in"/>
-            </filter>
-          </defs>
-          <g filter="url(#usure)">
-            <rect class="encre" x="6" y="6" width="238" height="88" rx="6" stroke-width="7"/>
-            <rect class="encre" x="17" y="17" width="216" height="66" rx="3" stroke-width="3"/>
-            <text x="125" y="70" text-anchor="middle" font-size="40" letter-spacing="3">BOMBERMAN</text>          </g>
-        </svg>
+        <img src="assets/prison_bomb_logo.png" alt="Prison Bomb" class="logo-pixel">
       </div>
             <p>Entrez votre pseudo pour le multijoueur :</p>
       <input type="text" id="player-name-input" placeholder="Votre pseudo (ex: BomberMan)" maxlength="15">

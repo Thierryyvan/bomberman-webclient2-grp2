@@ -607,3 +607,12 @@ canvas {
 .mirador-hd { top: -4px;    right: -4px; }
 .mirador-bg { bottom: -4px; left: -4px; }
 .mirador-bd { bottom: -4px; right: -4px; }
+
+
+/* Logo en pixel art du menu */
+.logo-pixel {
+  display: block;
+  width: 320px;
+  margin: 0 auto 10px;
+  image-rendering: pixelated;
+}
