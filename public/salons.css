@@ -27,6 +27,7 @@ body {
   padding: 40px 20px 20px;
   font-family: Arial, sans-serif;
   color: var(--text);
+  overflow: hidden;
   background-color: var(--bg-page);
   /* Grillage en diagonale + halo, comme les écrans du jeu */
   background-image:
@@ -35,15 +36,19 @@ body {
     radial-gradient(circle, var(--bg-box) 0%, var(--bg-page) 100%);
 }
 
-/* Rouleau de barbelés en haut de la page */
+/* Rouleau de barbelés en haut de la page (identique au menu, voir style.css) */
 .barbeles {
   position: absolute;
   top: 6px;
   left: 0;
-  right: 0;
+  width: 100%;
   height: 26px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='26'><line x1='0' y1='22' x2='14' y2='22' stroke='%233b4664' stroke-width='2'/><ellipse cx='3.5' cy='13' rx='4' ry='9' fill='none' stroke='%239aa3b5' stroke-width='1.2'/><ellipse cx='10.5' cy='13' rx='4' ry='9' fill='none' stroke='%23596277' stroke-width='1.2'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 14px 26px;
   opacity: 0.85;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='26'%3E%3Cline x1='0' y1='13' x2='14' y2='13' stroke='%23566382' stroke-width='1.5'/%3E%3Cellipse cx='7' cy='13' rx='5' ry='9' fill='none' stroke='%23a8b3cf' stroke-width='1.5'/%3E%3C/svg%3E") repeat-x;
+  pointer-events: none;
+  z-index: 1;
 }
 
 /* Panneau central : plaque d'acier aux coins pixel */
@@ -52,11 +57,22 @@ body {
   padding: 32px;
   background: var(--bg-box);
   text-align: center;
+  position: relative;
+  z-index: 1;
   clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
   box-shadow:
     inset 0 0 0 4px var(--acier),
     inset 0 0 0 5px var(--acier-clair),
     inset 0 -8px 0 4px #0f1730;
+}
+
+/* Logo en pixel art (même réglage que le menu) */
+.logo-pixel {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  margin: 0 auto 10px;
+  image-rendering: pixelated;
 }
 
 h1 {
@@ -210,11 +226,7 @@ body:has(#create:target, #join:target) #menu {
   outline-offset: 3px;
 }
 
-/* Projecteurs du mirador qui balaient la page (comme le menu) */
-body {
-  overflow: hidden;
-}
-
+/* Projecteurs du mirador qui balaient le fond (mêmes réglages que le menu) */
 body::before,
 body::after {
   content: "";
@@ -222,39 +234,30 @@ body::after {
   width: 420px;
   height: 300px;
   border-radius: 50%;
-  background: radial-gradient(ellipse, rgba(254, 243, 199, 0.14) 0%, transparent 70%);
-  mix-blend-mode: screen;
+  background: radial-gradient(ellipse, rgba(254, 243, 199, 0.14), rgba(254, 243, 199, 0) 70%);
   pointer-events: none;
-  z-index: 0;
+  mix-blend-mode: screen;
 }
 
 body::before {
-  top: 10%;
-  left: 5%;
   animation: projecteur1 9s ease-in-out infinite alternate;
 }
 
 body::after {
-  bottom: 10%;
-  right: 5%;
   animation: projecteur2 11s ease-in-out infinite alternate;
 }
 
 @keyframes projecteur1 {
-  to { transform: translate(55vw, 35vh); }
+  from { left: 0%; top: 55%; }
+  to   { left: 65%; top: 5%; }
 }
 
 @keyframes projecteur2 {
-  to { transform: translate(-50vw, -40vh); }
+  from { left: 70%; top: 60%; }
+  to   { left: 5%; top: 10%; }
 }
 
-/* Le panneau reste au-dessus de la lumière */
-.panel {
-  position: relative;
-  z-index: 1;
-}
-
-/* Pas d'animation si l'utilisateur préfère moins de mouvement */
+/* Pas d'animation si l'utilisateur a réduit les mouvements */
 @media (prefers-reduced-motion: reduce) {
   body::before,
   body::after {
