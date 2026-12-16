@@ -184,8 +184,13 @@ const gameState = {
 };
 
 let currentLobbyCount = 0;
+let amIHost = false;
+let isMultiplayer = false;
 
 btnSolo.addEventListener('click', () => {
+  isMultiplayer = false;
+  amIHost = false;
+
   socket.emit('startSolo');
 });
 
@@ -242,7 +247,8 @@ function updateLaunchButtonState() {
 function updateLobbyUI(players) {
   lobbyPlayerList.innerHTML = '';
   currentLobbyCount = players.length;
-  let amIHost = false;
+  amIHost = false;
+  isMultiplayer = true;
 
   players.forEach((p) => {
     if (p.id === socket.id && p.isHost) amIHost = true;
@@ -264,7 +270,13 @@ function updateLobbyUI(players) {
     lobbyStatus.innerText = 'En attente du lancement par l’hôte...';
   }
 }
-socket.on('updateLobby', updateLobbyUI);
+socket.on('updateLobby', (players) => {
+  updateLobbyUI(players);
+
+  document.getElementById('btn-restart-match').classList.toggle(
+    'hidden', isMultiplayer && !amIHost
+  );
+});
 
 socket.on('lobbyError', (msg) => {
   alert(msg);
@@ -326,6 +338,10 @@ socket.on('playerDied', (data) => {
 socket.on('gameOver', (data) => {
   gameState.scores = data.scores;
   gameState.players = data.players;
+
+  document.getElementById('btn-restart-match').classList.toggle(
+    'hidden', isMultiplayer && !amIHost
+  );
 
   gameoverTitle.innerText = data.winnerMessage;
   finalScoreBody.innerHTML = '';
