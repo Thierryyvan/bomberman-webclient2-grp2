@@ -678,3 +678,8 @@ canvas {
   max-width: 100%;
   margin: 0 auto;
 }
+
+/* Les panneaux empilent leurs éléments avec 16 px d'écart (gap déjà défini dans .menu-box) */
+.menu-box {
+  display: flex;
+}
