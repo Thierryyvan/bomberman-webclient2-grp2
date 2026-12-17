@@ -776,3 +776,61 @@ canvas {
     animation: none;
   }
 }
+
+/* Tableau du classement en style pixel */
+.scores-page .scoreboard-container {
+  border: none;
+  border-radius: 0;
+  padding: 6px;
+  background: var(--bg-card);
+  box-shadow: inset 0 0 0 1px var(--border), inset 0 -4px 0 #0f1730;
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px,
+                     100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+                     calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+}
+
+/* Compteur pour numéroter les rangs */
+.scores-page table {
+  counter-reset: rang;
+}
+
+.scores-page table th {
+  font-family: var(--font-titre);
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+  color: var(--primary);
+  border-bottom: 2px solid var(--border);
+}
+
+/* Victoires alignées à droite */
+.scores-page table th:last-child,
+.scores-page table td:last-child {
+  text-align: right;
+}
+
+/* Une ligne sur deux un peu plus sombre */
+.scores-page tbody tr:nth-child(even) {
+  background: rgba(15, 23, 48, 0.45);
+}
+
+/* Rang affiché devant le pseudo (1, 2, 3…) */
+.scores-page tbody td:first-child::before {
+  counter-increment: rang;
+  content: counter(rang);
+  display: inline-block;
+  width: 1.8em;
+  font-family: var(--font-titre);
+  color: var(--text-muted);
+}
+
+.scores-page tbody td:last-child {
+  font-family: var(--font-titre);
+  font-size: 1.05rem;
+  color: var(--text);
+}
+
+/* Podium : or, argent, bronze */
+.scores-page tbody tr:nth-child(1) td { color: #fbbf24; }
+.scores-page tbody tr:nth-child(2) td { color: #cbd5e1; }
+.scores-page tbody tr:nth-child(3) td { color: #f59e6b; }
+.scores-page tbody tr:nth-child(-n+3) td:first-child::before { color: inherit; }
