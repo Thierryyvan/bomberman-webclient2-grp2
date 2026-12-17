@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Classement multijoueur · Bomberman</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@700&display=swap" rel="stylesheet">
+  <script src="scores.js" defer></script>
+</head>
+<body>
+  <main class="screen scores-page">
+    <div class="barbeles" aria-hidden="true"></div>
+
+    <div class="menu-box">
+      <h1>Classement multijoueur</h1>
+      <p id="score-status" role="status">Chargement des scores…</p>
+      <div id="ranking" class="scoreboard-container hidden">
+        <table aria-label="Victoires cumulées en multijoueur">
+          <thead><tr><th scope="col">Pseudo</th><th scope="col">Victoires</th></tr></thead>
+          <tbody id="ranking-body"></tbody>
+        </table>
+      </div>
+      <button id="retry" class="btn primary btn-menu hidden">Réessayer</button>
+      <a class="btn secondary btn-menu score-link" href="/">Retour au menu</a>
+    </div>
+  </main>
+</body>
+</html>

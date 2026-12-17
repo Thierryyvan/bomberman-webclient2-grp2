@@ -4,11 +4,23 @@ const { Server } = require('socket.io');
 const Game = require('./game');
 const { updateBots } = require('./bot');
 
+const { connectDatabase, saveRound } = require('./database');
+
 const app = express();
 const server = http.createServer(app);
 const io = new Server(server);
 
 app.use(express.static('public'));
+app.use('/api', require('./scores'));
+
+// Garder les salons accessibles même si MongoDB démarre plus tard.
+function startDatabase() {
+    connectDatabase().catch(() => {
+        console.error('MongoDB indisponible. Vérifiez MONGODB_URI. Nouvel essai dans 30 s.');
+        setTimeout(startDatabase, 30000).unref();
+    });
+}
+startDatabase();
 
 // Gestion des parties
 const soloGames = new Map();
@@ -31,7 +43,7 @@ function createRoom(socketId, playerName) {
 
     const room = {
         code: code,
-        game: new Game(io, code),
+        game: new Game(io, code, saveRound),
         players: {}
     };
 
@@ -255,7 +267,7 @@ io.on('connection', (socket) => {
 
         removeSoloGame(socket.id);
 
-        const game = new Game(io);
+        const game = new Game(io, null, saveRound);
 
         soloGames.set(socket.id, game);
 
