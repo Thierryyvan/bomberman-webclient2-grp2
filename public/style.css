@@ -15,6 +15,10 @@
   --text: #fef9f2;
   --text-muted: #a8b3cf;
   --text-on-primary: #1b1202;
+    /* Police des titres et boutons (pixel, comme le logo) */
+  --font-titre: 'Silkscreen', monospace;
+
+
 
   /* États */
   --success: #22c55e;
@@ -195,8 +199,11 @@ input[type="range"] {
                      100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px),
                      calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
   text-align: center;
-  box-shadow: inset 0 4px 0 #2e3d66, inset 4px 0 0 #2a3860,
-              inset 0 -6px 0 #0f1730, inset -4px 0 0 #111a33;  display: flex;
+    /* Cadre acier tout autour + relief intérieur */
+  box-shadow:
+    inset 0 0 0 4px #3b4660,
+    inset 0 0 0 5px #566382,
+    inset 0 -8px 0 4px #0f1730;
   flex-direction: column;
   gap: 16px;
   width: 400px;
@@ -208,7 +215,7 @@ input[type="range"] {
 
 .menu-box h1 {
   color: var(--primary);
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-size: 2.6rem;
   font-weight: normal;
   letter-spacing: 3px;
@@ -244,7 +251,7 @@ input[type="range"] {
 
 .logo-tampon text {
   fill: var(--primary);
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
 }
 
 
@@ -367,7 +374,7 @@ input[type="text"]:focus {
 }
 
 #sidebar h2 {
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-size: 1.8rem;
   font-weight: normal;
   letter-spacing: 3px;
@@ -391,14 +398,14 @@ input[type="text"]:focus {
   color: var(--text-muted);
   border-bottom: 1px solid var(--border);
   padding-bottom: 4px;
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-weight: normal;
   letter-spacing: 1.5px;
   text-transform: uppercase;
 }
 
 #timer-display {
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-size: 2rem;
   font-weight: normal;
   letter-spacing: 2px;
@@ -478,7 +485,7 @@ canvas {
 
 /* Boutons du menu : style pixel 3D (coins en escalier) */
 .btn.btn-menu {
-  font-family: 'Anton', sans-serif;
+  font-family: var(--font-titre);
   font-size: 20px;
   font-weight: normal;
   letter-spacing: 1.5px;
@@ -497,15 +504,16 @@ canvas {
 .btn.btn-menu.primary:hover {
   background-color: var(--primary);
   color: var(--text-on-primary);
-  box-shadow: inset 0 3px 0 #fb8a45, inset 0 -6px 0 #9a3a08;
+  box-shadow: inset 0 3px 0 #fbbf24, inset 0 -6px 0 #9a3a08;;
 }
 
 /* Bouton secondaire : gris béton */
 .btn.btn-menu.secondary,
 .btn.btn-menu.secondary:hover {
-  background-color: #6c7587;
-  color: var(--bg-page);
-  box-shadow: inset 0 3px 0 #8f98aa, inset 0 -6px 0 #444c5c;
+    /* Acier : même couleur que les barreaux du logo */
+  background-color: #3b4660;
+  color: #fef9f2;
+  box-shadow: inset 0 3px 0 #566382, inset 0 -6px 0 #232b40;
 }
 
 /* Au survol, le bouton s'éclaircit */
@@ -607,3 +615,71 @@ canvas {
 .mirador-hd { top: -4px;    right: -4px; }
 .mirador-bg { bottom: -4px; left: -4px; }
 .mirador-bd { bottom: -4px; right: -4px; }
+
+
+/* Logo en pixel art du menu */
+.logo-pixel {
+  display: block;
+  width: 320px;
+  margin: 0 auto 10px;
+  image-rendering: pixelated;
+}
+
+/* Champ pseudo aussi large que les boutons */
+.menu-box input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+}
+/* Titres en lettres pixel bicolores, comme le logo :
+   reflet clair, moitié jaune, moitié orange, contour noir et ombre décalée */
+.menu-box h1,
+#sidebar h2 {
+  font-size: 1.7rem;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg, #fef3c7 0 12%, #fbbf24 12% 52%, #ea580c 52% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(2px 0 0 #10141c)
+    drop-shadow(-2px 0 0 #10141c)
+    drop-shadow(0 2px 0 #10141c)
+    drop-shadow(0 -2px 0 #10141c)
+    drop-shadow(3px 3px 0 #9a3a08);
+}
+
+/* Boutons : police pixel plus petite pour tenir sur une ligne */
+.btn.btn-menu {
+  font-size: 15px;
+  letter-spacing: 1px;
+}
+
+/* Code du salon : grandes lettres pixel dans un cadre orange */
+.room-code {
+   /* Police à chasse fixe : chaque caractère est bien distinct (à recopier) */
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  font-size: 2.2rem;
+  letter-spacing: 10px;
+  color: var(--text);
+  margin: 6px 0 10px;
+  padding: 10px;
+  background: var(--bg-page);
+  box-shadow: inset 0 0 0 3px var(--primary);
+}
+/* Un peu d'espace sous les titres des panneaux */
+.menu-box h1 {
+  margin-bottom: 8px;
+}
+
+#sidebar .logo-sidebar {
+  width: 180px;
+  max-width: 100%;
+  margin: 0 auto;
+}
+
+/* Les panneaux empilent leurs éléments avec 16 px d'écart (gap déjà défini dans .menu-box) */
+.menu-box {
+  display: flex;
+}

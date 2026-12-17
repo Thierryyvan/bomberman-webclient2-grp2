@@ -1,44 +1,293 @@
+/* Page des salons : même style prison que le jeu (palette de style.css) */
+:root {
+  --bg-page: #0b1226;
+  --bg-box: #131d38;
+  --bg-card: #1c2849;
+  --border: #26355c;
+  --primary: #ea580c;
+  --text: #fef9f2;
+  --text-muted: #a8b3cf;
+  --text-on-primary: #1b1202;
+    /* Police des titres et boutons (pixel, comme le logo) */
+  --font-titre: 'Silkscreen', monospace;
 
-/* Gestion de l'affichage des sections */
-
-.panel section {
-    display: none;
+  /* Acier : couleur des barreaux du logo */
+  --acier: #3b4660;
+  --acier-clair: #566382;
+  --acier-fonce: #232b40;
 }
 
-.panel #menu {
-    display: block;
+* {
+  box-sizing: border-box;
 }
 
-.panel section:target {
-    display: block;
+body {
+  position: relative;
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 40px 20px 20px;
+  font-family: Arial, sans-serif;
+  color: var(--text);
+  overflow: hidden;
+  background-color: var(--bg-page);
+  /* Grillage en diagonale + halo, comme les écrans du jeu */
+  background-image:
+    repeating-linear-gradient(45deg, rgba(156, 163, 175, 0.05) 0 1px, transparent 1px 18px),
+    repeating-linear-gradient(-45deg, rgba(156, 163, 175, 0.05) 0 1px, transparent 1px 18px),
+    radial-gradient(circle, var(--bg-box) 0%, var(--bg-page) 100%);
 }
 
-.panel:has(#join:target) #menu {
-    display: none;
+/* Rouleau de barbelés en haut de la page (identique au menu, voir style.css) */
+.barbeles {
+  position: absolute;
+  top: 6px;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='14' height='26'><line x1='0' y1='22' x2='14' y2='22' stroke='%233b4664' stroke-width='2'/><ellipse cx='3.5' cy='13' rx='4' ry='9' fill='none' stroke='%239aa3b5' stroke-width='1.2'/><ellipse cx='10.5' cy='13' rx='4' ry='9' fill='none' stroke='%23596277' stroke-width='1.2'/></svg>");
+  background-repeat: repeat-x;
+  background-size: 14px 26px;
+  opacity: 0.85;
+  pointer-events: none;
+  z-index: 1;
 }
 
-/* Champ de saisie du code du salon */
-
-#code {
-    width: 100%;
-    margin: 15px 0;
-    padding: 14px;
-    text-align: center;
-    text-transform: uppercase;
-    font-size: 22px;
-    letter-spacing: 5px;
+/* Panneau central : plaque d'acier aux coins pixel */
+.panel {
+  width: min(100%, 430px);
+  padding: 32px;
+  background: var(--bg-box);
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  clip-path: polygon(0 8px, 8px 8px, 8px 0, calc(100% - 8px) 0, calc(100% - 8px) 8px, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 8px calc(100% - 8px), 0 calc(100% - 8px));
+  box-shadow:
+    inset 0 0 0 4px var(--acier),
+    inset 0 0 0 5px var(--acier-clair),
+    inset 0 -8px 0 4px #0f1730;
 }
 
-/* Liens utilisés comme boutons */
-
-.panel a.btn {
-    display: block;
-    text-align: center;
-    text-decoration: none;
+/* Logo en pixel art (même réglage que le menu) */
+.logo-pixel {
+  display: block;
+  width: 320px;
+  max-width: 100%;
+  margin: 0 auto 10px;
+  image-rendering: pixelated;
 }
 
-/* Espacement des boutons */
+h1 {
+  font-family: var(--font-titre);
+  font-weight: normal;
+  font-size: 2.2rem;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--primary);
+  margin: 0 0 16px;
+}
 
-.panel .menu-buttons {
-    margin-top: 20px;
+h2 {
+  font-family: var(--font-titre);
+  font-weight: normal;
+  font-size: 18px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-top: 24px;
+}
+
+p,
+small,
+label {
+  color: var(--text-muted);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+small {
+  display: block;
+  margin: 10px 0;
+}
+
+/* Boutons pixel 3D : acier par défaut, orange pour le principal */
+.button,
+button {
+  display: block;
+  width: 100%;
+  padding: 12px 10px 15px;
+  margin-top: 12px;
+  border: 0;
+  border-radius: 0;
+  font-family: var(--font-titre);
+  font-size: 20px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  background: var(--acier);
+  color: var(--text);
+  box-shadow: inset 0 3px 0 var(--acier-clair), inset 0 -6px 0 var(--acier-fonce);
+  clip-path: polygon(0 4px, 4px 4px, 4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px), 0 calc(100% - 4px));
+  transition: transform 0.08s, filter 0.1s;
+}
+
+.primary {
+  background: var(--primary);
+  color: var(--text-on-primary);
+  box-shadow: inset 0 3px 0 #fbbf24, inset 0 -6px 0 #9a3a08;
+}
+
+.button:hover,
+button:not(:disabled):hover {
+  filter: brightness(1.1);
+}
+
+.button:active,
+button:not(:disabled):active {
+  transform: translateY(3px);
+}
+
+button:disabled {
+  opacity: 0.6;
+  filter: grayscale(0.6);
+  cursor: not-allowed;
+}
+
+/* Champ du code : grandes lettres espacées */
+input[type=text] {
+  display: block;
+  width: 100%;
+  margin: 12px 0;
+  padding: 14px;
+  border: 0;
+  border-radius: 0;
+  background: var(--bg-page);
+  color: var(--text);
+  box-shadow: inset 0 0 0 2px var(--border);
+  text-align: center;
+  text-transform: uppercase;
+  font-family: var(--font-titre);
+  font-size: 26px;
+  letter-spacing: 6px;
+}
+
+/* Code du salon affiché à l'hôte */
+.room-code {
+  padding: 16px;
+  background: var(--bg-page);
+  box-shadow: inset 0 0 0 3px var(--primary);
+  font-family: var(--font-titre);
+  font-size: 36px;
+  letter-spacing: 8px;
+  color: var(--primary);
+}
+
+.player,
+.bots {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  background: var(--bg-card);
+  padding: 12px;
+  font-size: 14px;
+  clip-path: polygon(0 3px, 3px 3px, 3px 0, calc(100% - 3px) 0, calc(100% - 3px) 3px, 100% 3px, 100% calc(100% - 3px), calc(100% - 3px) calc(100% - 3px), calc(100% - 3px) 100%, 3px 100%, 3px calc(100% - 3px), 0 calc(100% - 3px));
+  box-shadow: inset 0 0 0 1px var(--border), inset 0 -3px 0 #0f1730;
+}
+
+.bots {
+  justify-content: flex-start;
+  margin: 15px 0;
+  text-align: left;
+  color: var(--text);
+}
+
+input[type=checkbox] {
+  accent-color: var(--primary);
+}
+
+/* Affichage des sections (ne pas modifier : utilisé par la navigation #menu / #join / #create) */
+section {
+  display: none;
+}
+
+#menu {
+  display: block;
+}
+
+section:target {
+  display: block;
+}
+
+body:has(#create:target, #join:target) #menu {
+  display: none;
+}
+
+:focus-visible {
+  outline: 2px solid #fbbf24;
+  outline-offset: 3px;
+}
+
+/* Projecteurs du mirador qui balaient le fond (mêmes réglages que le menu) */
+body::before,
+body::after {
+  content: "";
+  position: absolute;
+  width: 420px;
+  height: 300px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(254, 243, 199, 0.14), rgba(254, 243, 199, 0) 70%);
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+body::before {
+  animation: projecteur1 9s ease-in-out infinite alternate;
+}
+
+body::after {
+  animation: projecteur2 11s ease-in-out infinite alternate;
+}
+
+@keyframes projecteur1 {
+  from { left: 0%; top: 55%; }
+  to   { left: 65%; top: 5%; }
+}
+
+@keyframes projecteur2 {
+  from { left: 70%; top: 60%; }
+  to   { left: 5%; top: 10%; }
+}
+
+/* Pas d'animation si l'utilisateur a réduit les mouvements */
+@media (prefers-reduced-motion: reduce) {
+  body::before,
+  body::after {
+    animation: none;
+  }
+}
+
+/* Titres en lettres pixel bicolores, comme le logo */
+h1 {
+  font-size: 1.7rem;
+  line-height: 1.2;
+  letter-spacing: 2px;
+  background: linear-gradient(180deg, #fef3c7 0 12%, #fbbf24 12% 52%, #ea580c 52% 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter:
+    drop-shadow(2px 0 0 #10141c)
+    drop-shadow(-2px 0 0 #10141c)
+    drop-shadow(0 2px 0 #10141c)
+    drop-shadow(0 -2px 0 #10141c)
+    drop-shadow(3px 3px 0 #9a3a08);
+}
+
+/* Boutons : police pixel plus petite pour tenir sur une ligne */
+.button,
+button {
+  font-size: 15px;
+  letter-spacing: 1px;
 }
