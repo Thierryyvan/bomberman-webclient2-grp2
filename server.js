@@ -317,7 +317,7 @@ io.on('connection', (socket) => {
 
         if (game.mode === 'solo') {
 
-            game.initSolo(socket.id);
+            game.restartMulti();
 
         }
     });
