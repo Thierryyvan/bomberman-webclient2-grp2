@@ -7,24 +7,22 @@
 <p align="center">
   <a href="https://bomberman-webclient2-grp2.onrender.com/"><strong>🎮 Jouer en ligne</strong></a>
   ·
-  <a href="https://github.com/Thierryyvan/bomberman-webclient2-grp2"><strong>📦 Dépôt GitHub</strong></a>
-  ·
-  <a href="https://github.com/fedrahc/bomberman-webclient2-grp2"><strong>🤝 Dépôt de l'équipe</strong></a>
+  <a href="https://github.com/fedrahc/bomberman-webclient2-grp2"><strong>📦 Dépôt du projet collectif</strong></a>
 </p>
 
 ---
 
 ## 📌 Présentation
 
-**Prison Bomb** est un jeu inspiré de Bomberman, développé dans le cadre d'un projet collaboratif. Le joueur évolue dans une arène sur le thème de l'évasion et doit utiliser ses bombes, se déplacer stratégiquement et récupérer des bonus pour prendre l'avantage sur ses adversaires.
+**Prison Bomb** est un jeu inspiré de Bomberman, développé dans le cadre du projet collaboratif **Bomberman Webclient 2 – Groupe 2**. Le joueur évolue dans une arène sur le thème de la prison et doit utiliser ses bombes, se déplacer stratégiquement et récupérer des bonus pour prendre l'avantage sur ses adversaires.
 
 Le jeu propose une expérience en temps réel avec un mode solo contre des bots et un mode multijoueur permettant de jouer jusqu'à quatre participants.
 
-> **Le jeu est déjà accessible en ligne :** [bomberman-webclient2-grp2.onrender.com](https://bomberman-webclient2-grp2.onrender.com/)
+> **Le jeu est accessible en ligne :** [bomberman-webclient2-grp2.onrender.com](https://bomberman-webclient2-grp2.onrender.com/)
 
 ## ✨ Fonctionnalités
 
-- **Mode solo** : affronter des bots contrôlés par l'intelligence du jeu.
+- **Mode solo** : affronter des bots contrôlés par le jeu.
 - **Mode multijoueur** : créer un salon privé et inviter d'autres joueurs grâce à un code.
 - **Jusqu'à 4 participants** dans une partie, avec la possibilité de compléter les places libres par des bots.
 - **Jeu en temps réel** : déplacements, bombes, explosions et états des joueurs synchronisés.
@@ -82,10 +80,10 @@ Les touches peuvent être modifiées depuis le menu **Paramètres**.
 - Docker Desktop (pour démarrer MongoDB localement)
 - Git
 
-### 1. Cloner le dépôt
+### 1. Cloner le dépôt du projet collectif
 
 ```bash
-git clone https://github.com/Thierryyvan/bomberman-webclient2-grp2.git
+git clone https://github.com/fedrahc/bomberman-webclient2-grp2.git
 cd bomberman-webclient2-grp2
 ```
 
