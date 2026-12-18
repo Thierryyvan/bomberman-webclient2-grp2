@@ -21,7 +21,7 @@ const spawnPositions = [
   { x: 1, y: 9 }
 ];
 
-const colors = ['#ff4757', '#2ed573', '#1e90ff', '#ffa502'];
+const colors = ['#1e90ff', '#ff4757', '#2ed573', '#f1c40f'];
 
 class Game {
   constructor(io, roomCode = null, saveRound = null) {
@@ -118,6 +118,8 @@ class Game {
       name,
       x: spawnPositions[idx].x,
       y: spawnPositions[idx].y,
+      direction: 'DOWN',
+      spriteIndex: idx,
       color: colors[idx],
       isAlive: true,
       isBot,
@@ -195,6 +197,7 @@ class Game {
     const isBombOnTarget = this.bombs.some(b => b.x === targetX && b.y === targetY);
 
     if (this.map[targetY] && this.map[targetY][targetX] === 0 && !isBombOnTarget) {
+      player.direction = dir;
       player.x = targetX;
       player.y = targetY;
 
