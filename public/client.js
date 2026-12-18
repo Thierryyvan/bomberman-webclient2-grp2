@@ -292,9 +292,28 @@ socket.on('timerUpdate', (seconds) => {
 });
 
 socket.on('playerMoved', (data) => {
+  const previousPlayers = gameState.players;
+  const now = performance.now();
+
   gameState.players = data.players;
+
+  Object.entries(gameState.players).forEach(([id, player]) => {
+    const previousPlayer = previousPlayers[id];
+
+    if (
+      previousPlayer &&
+      (player.x !== previousPlayer.x || player.y !== previousPlayer.y)
+    ) {
+      player.lastMoveTime = now;
+    } else {
+      player.lastMoveTime = previousPlayer?.lastMoveTime || 0;
+    }
+  });
+
   gameState.powerUps = data.powerUps;
+
   if (data.pickedUp) playSound('powerup');
+
   updateSidebarUI();
 });
 
@@ -351,6 +370,7 @@ socket.on('gameOver', (data) => {
 // ==========================================
 // 4. ÉCOUTE DU CLAVIER (PARAMÈTRES & JEU)
 // ==========================================
+const pressedMovementKeys = new Set();
 document.addEventListener('keydown', (e) => {
   // Si on est en train de reconfigurer une touche dans les paramètres
   if (listeningForAction) {
@@ -365,14 +385,32 @@ document.addEventListener('keydown', (e) => {
   if (!settingsModal.classList.contains('hidden')) return;
   if (screens.game.classList.contains('hidden')) return;
 
-  if (e.code === settings.keys.UP) socket.emit('move', 'UP');
-  if (e.code === settings.keys.DOWN) socket.emit('move', 'DOWN');
-  if (e.code === settings.keys.LEFT) socket.emit('move', 'LEFT');
-  if (e.code === settings.keys.RIGHT) socket.emit('move', 'RIGHT');
+  if (e.code === settings.keys.UP) {
+  pressedMovementKeys.add(e.code);
+  socket.emit('move', 'UP');
+}
+
+if (e.code === settings.keys.DOWN) {
+  pressedMovementKeys.add(e.code);
+  socket.emit('move', 'DOWN');
+}
+
+if (e.code === settings.keys.LEFT) {
+  pressedMovementKeys.add(e.code);
+  socket.emit('move', 'LEFT');
+}
+
+if (e.code === settings.keys.RIGHT) {
+  pressedMovementKeys.add(e.code);
+  socket.emit('move', 'RIGHT');
+}
   if (e.code === settings.keys.BOMB) {
     e.preventDefault();
     socket.emit('placeBomb');
   }
+});
+document.addEventListener('keyup', (e) => {
+  pressedMovementKeys.delete(e.code);
 });
 
 // Initialisation de l'affichage des paramètres au démarrage
